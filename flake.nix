@@ -24,23 +24,16 @@ nix bundle --bundler github:DavHau/nix-portable -o bundle
         # Your original devShell
         devShells.default = pkgs.mkShell {
           buildInputs = with pkgs; [
-            ripgrep eza fish fd neovim git clang-tools
+            ripgrep eza fish fd neovim git clang-tools nix fastfetchMinimal
           ];
           EDITOR = "nvim";
           SHELL = "${pkgs.fish}/bin/fish";
-          shellHook = ''
-            echo "🚀 Development environment ready!"
-            echo "Tools: rg, eza, fish, fd, nvim, git, clangd"
-          '';
         };
 
         # Bundleable package version
         packages.default = pkgs.writeShellScriptBin "dev-env" ''
           export EDITOR="nvim"
           export SHELL="${pkgs.fish}/bin/fish"
-          export PATH="${pkgs.lib.makeBinPath (with pkgs; [
-            ripgrep eza fish fd neovim git clang-tools
-          ])}:$PATH"
 
           echo "🚀 Development environment ready!"
           echo "Tools: rg, eza, fish, fd, nvim, git, clangd"
