@@ -24,7 +24,16 @@ nix bundle --bundler github:DavHau/nix-portable -o bundle
         # Your original devShell
         devShells.default = pkgs.mkShell {
           buildInputs = with pkgs; [
-            ripgrep eza fish fd neovim git clang-tools nix fastfetchMinimal
+            ripgrep
+            eza
+            fish
+            fd
+            neovim
+            git
+            clang-tools
+            nix
+            fastfetchMinimal
+            starship
           ];
           EDITOR = "nvim";
           SHELL = "${pkgs.fish}/bin/fish";
